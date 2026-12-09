@@ -1,0 +1,771 @@
+
+/* =====================================
+   PIXORA - ANIMATED MIDNIGHT UNIVERSE
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    background: #070b16;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #070b16;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    isolation: isolate;
+}
+
+/* =====================================
+   MOVING MILKY WAY
+===================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -35%;
+    z-index: -3;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 30% 45%,
+            rgba(65, 91, 145, 0.10),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 65% 55%,
+            rgba(76, 91, 130, 0.07),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 48% 75%,
+            rgba(100, 112, 155, 0.045),
+            transparent 40%
+        );
+
+    filter: blur(55px);
+    animation: milkyWayDrift 65s ease-in-out infinite alternate;
+}
+
+@keyframes milkyWayDrift {
+    0% {
+        transform: translate(-2%, 1%) rotate(-3deg) scale(1);
+    }
+
+    50% {
+        transform: translate(1%, -1%) rotate(1deg) scale(1.04);
+    }
+
+    100% {
+        transform: translate(2%, 2%) rotate(3deg) scale(1.02);
+    }
+}
+
+/* =====================================
+   SLOWLY DRIFTING STARS
+===================================== */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: -10%;
+    z-index: -2;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(1px 1px at 8% 18%, #ffffff 60%, transparent 100%),
+        radial-gradient(1px 1px at 21% 72%, #cbd7ee 60%, transparent 100%),
+        radial-gradient(1px 1px at 39% 35%, #ffffff 60%, transparent 100%),
+        radial-gradient(1px 1px at 57% 83%, #dce5f5 60%, transparent 100%),
+        radial-gradient(1px 1px at 73% 19%, #ffffff 60%, transparent 100%),
+        radial-gradient(1px 1px at 88% 62%, #cbd7ee 60%, transparent 100%),
+        radial-gradient(1px 1px at 95% 31%, #ffffff 60%, transparent 100%);
+
+    background-size: 100% 100%;
+    opacity: 0.38;
+
+    animation:
+        starDrift 90s linear infinite,
+        starTwinkle 8s ease-in-out infinite alternate;
+}
+
+@keyframes starDrift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(-2%, 2%, 0);
+    }
+}
+
+@keyframes starTwinkle {
+    from {
+        opacity: 0.25;
+    }
+
+    to {
+        opacity: 0.48;
+    }
+}
+
+/* =====================================
+   OCCASIONAL SHOOTING METEORS
+===================================== */
+
+.header {
+    text-align: center;
+    padding: 55px 20px 35px;
+    position: relative;
+    z-index: 1;
+}
+
+/* First meteor */
+.header::before {
+    content: "";
+    position: fixed;
+    top: -15%;
+    left: 12%;
+    width: 125px;
+    height: 1px;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(205, 220, 255, 0.5),
+        rgba(255, 255, 255, 0.9)
+    );
+
+    box-shadow: 0 0 5px rgba(190, 210, 255, 0.25);
+    opacity: 0;
+
+    transform: rotate(35deg);
+    animation: meteorOne 19s linear infinite;
+}
+
+/* Second, fainter meteor */
+.header::after {
+    content: "";
+    position: fixed;
+    top: -15%;
+    left: 72%;
+    width: 90px;
+    height: 1px;
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(205, 220, 255, 0.4),
+        rgba(255, 255, 255, 0.75)
+    );
+
+    opacity: 0;
+    transform: rotate(35deg);
+
+    animation: meteorTwo 27s linear infinite;
+}
+
+@keyframes meteorOne {
+    0%, 65% {
+        transform: translate(0, 0) rotate(35deg);
+        opacity: 0;
+    }
+
+    67% {
+        opacity: 0.65;
+    }
+
+    72% {
+        transform: translate(55vw, 65vh) rotate(35deg);
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes meteorTwo {
+    0%, 73% {
+        transform: translate(0, 0) rotate(35deg);
+        opacity: 0;
+    }
+
+    75% {
+        opacity: 0.45;
+    }
+
+    80% {
+        transform: translate(-45vw, 60vh) rotate(35deg);
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.logo {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #c5cfe5,
+        #a9c2e5,
+        #ffffff
+    );
+
+    background-size: 250% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation:
+        logoReveal 1s ease both,
+        gradientFlow 8s linear infinite;
+}
+
+.logo span {
+    -webkit-text-fill-color: #a9bde0;
+}
+
+@keyframes logoReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gradientFlow {
+    to {
+        background-position: 250% center;
+    }
+}
+
+.header p {
+    margin-top: 12px;
+    color: #9995a8;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* =====================================
+   CATEGORY FILTERS
+===================================== */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 20px 40px;
+    position: relative;
+}
+
+.filter-btn {
+    border: 1px solid #302b3b;
+    padding: 11px 24px;
+    border-radius: 30px;
+    background: #19171f;
+    color: #c5bfd3;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #526b99;
+    border-color: #526b99;
+    color: white;
+    box-shadow: 0 0 15px rgba(90, 120, 175, 0.15);
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   GALLERY
+===================================== */
+
+.gallery {
+    max-width: 1300px;
+    margin: auto;
+    padding: 0 28px 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+}
+
+.gallery-item {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 18px;
+    cursor: pointer;
+    background: #1d1b24;
+    border: 1px solid rgba(140, 160, 205, 0.12);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+
+    animation: cardReveal 0.8s ease both;
+}
+
+.gallery-item:nth-child(2) { animation-delay: 0.08s; }
+.gallery-item:nth-child(3) { animation-delay: 0.16s; }
+.gallery-item:nth-child(4) { animation-delay: 0.24s; }
+.gallery-item:nth-child(5) { animation-delay: 0.32s; }
+.gallery-item:nth-child(6) { animation-delay: 0.40s; }
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(140, 160, 205, 0.5);
+    box-shadow: 0 15px 35px rgba(75, 105, 160, 0.15);
+}
+
+/* Gentle image reflection */
+.gallery-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 65%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.12),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    transition: left 0.8s ease;
+}
+
+.gallery-item:hover::before {
+    left: 150%;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.07);
+}
+
+.gallery-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        transparent 45%,
+        rgba(0, 0, 0, 0.85)
+    );
+
+    pointer-events: none;
+}
+
+.gallery-item h3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 20px;
+    color: white;
+    font-size: 19px;
+    z-index: 3;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover h3 {
+    transform: translateY(-5px);
+}
+
+.gallery-item.hide {
+    display: none;
+}
+
+/* =====================================
+   IMAGE PREVIEW
+===================================== */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 7, 14, 0.97);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 1000;
+    padding: 25px 80px;
+    backdrop-filter: blur(12px);
+    overflow-y: auto;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.preview-image-area {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 180px;
+}
+
+.lightbox img {
+    max-width: 100%;
+    max-height: 43vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(100, 130, 180, 0.12);
+    transition: filter 0.2s ease;
+}
+
+/* =====================================
+   NAVIGATION BUTTONS
+===================================== */
+
+.close-btn,
+.nav-btn {
+    position: absolute;
+    border: 1px solid #494052;
+    color: white;
+    background: #211d29;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    z-index: 5;
+}
+
+.close-btn {
+    top: 20px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    font-size: 30px;
+}
+
+.nav-btn {
+    top: 35%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+}
+
+.close-btn:hover,
+.nav-btn:hover {
+    background: #526b99;
+    border-color: #526b99;
+    box-shadow: 0 0 18px rgba(90, 120, 175, 0.2);
+}
+
+#prevBtn {
+    left: 18px;
+}
+
+#nextBtn {
+    right: 18px;
+}
+
+/* =====================================
+   EDITOR PANEL
+===================================== */
+
+.editor-panel {
+    width: 100%;
+    max-width: 850px;
+    padding: 20px;
+    background: rgba(25, 22, 34, 0.92);
+    border: 1px solid #393044;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.editor-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.editor-heading h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.editor-heading p {
+    color: #9995a8;
+    font-size: 13px;
+}
+
+.reset-btn {
+    padding: 9px 16px;
+    border-radius: 20px;
+    border: 1px solid #51406b;
+    background: #292333;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.reset-btn:hover {
+    background: #526b99;
+    border-color: #526b99;
+}
+
+/* =====================================
+   CREATIVE EFFECTS
+===================================== */
+
+.effects-section {
+    margin-bottom: 22px;
+}
+
+.effects-section h3,
+.adjustments-section h3 {
+    font-size: 15px;
+    color: #c5d3ed;
+    margin-bottom: 13px;
+}
+
+.preview-effect-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.preview-effect {
+    background: #211d29;
+    color: #ddd6eb;
+    border: 1px solid #494052;
+    padding: 9px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 13px;
+}
+
+.preview-effect:hover,
+.preview-effect.active {
+    background: #526b99;
+    border-color: #526b99;
+    color: white;
+    box-shadow: 0 0 14px rgba(90, 120, 175, 0.18);
+}
+
+/* =====================================
+   ADJUSTMENT SLIDERS
+===================================== */
+
+.slider-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 25px;
+}
+
+.slider-control {
+    min-width: 0;
+}
+
+.slider-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+    gap: 10px;
+}
+
+.slider-label label {
+    font-size: 13px;
+    color: #ddd6eb;
+}
+
+.slider-label output {
+    font-size: 12px;
+    color: #b9c9e5;
+    font-weight: 700;
+}
+
+.slider-control input[type="range"] {
+    width: 100%;
+    accent-color: #91a9d0;
+    cursor: pointer;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lightbox {
+        padding-left: 65px;
+        padding-right: 65px;
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 40px 15px 25px;
+    }
+
+    .logo {
+        font-size: 34px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+        padding: 0 16px 35px;
+        gap: 18px;
+    }
+
+    .gallery-item {
+        height: 260px;
+    }
+
+    .filters {
+        gap: 8px;
+        padding-bottom: 30px;
+    }
+
+    .filter-btn {
+        padding: 9px 15px;
+        font-size: 12px;
+    }
+
+    .lightbox {
+        justify-content: flex-start;
+        padding: 75px 14px 25px;
+        gap: 12px;
+    }
+
+    .preview-image-area {
+        min-height: 160px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+        max-height: 35vh;
+    }
+
+    .nav-btn {
+        top: 23%;
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+    }
+
+    #prevBtn {
+        left: 5px;
+    }
+
+    #nextBtn {
+        right: 5px;
+    }
+
+    .close-btn {
+        top: 14px;
+        right: 14px;
+        width: 38px;
+        height: 38px;
+        font-size: 25px;
+    }
+
+    .editor-panel {
+        padding: 15px;
+    }
+
+    .editor-heading h2 {
+        font-size: 18px;
+    }
+
+    .editor-heading p {
+        font-size: 11px;
+    }
+
+    .preview-effect {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .slider-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

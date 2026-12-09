@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIXORA | Creative Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1 class="logo">PIXORA<span>.</span></h1>
+        <p>Explore the beauty of the world</p>
+    </header>
+
+    <nav class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="nature">Nature</button>
+        <button class="filter-btn" data-filter="animals">Animals</button>
+        <button class="filter-btn" data-filter="architecture">Architecture</button>
+        <button class="filter-btn" data-filter="people">People</button>
+    </nav>
+
+    <main class="gallery">
+
+        <div class="gallery-item" data-category="nature">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800" alt="Mountain lake">
+            <h3>Mountain Escape</h3>
+        </div>
+
+        <div class="gallery-item" data-category="animals">
+            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=800" alt="Dog">
+            <h3>Lovely Friend</h3>
+        </div>
+
+        <div class="gallery-item" data-category="architecture">
+            <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=800" alt="Architecture">
+            <h3>Modern Design</h3>
+        </div>
+
+        <div class="gallery-item" data-category="nature">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800" alt="Forest">
+            <h3>Deep Forest</h3>
+        </div>
+
+        <div class="gallery-item" data-category="people">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800" alt="Portrait">
+            <h3>Portrait Story</h3>
+        </div>
+
+        <div class="gallery-item" data-category="animals">
+            <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=800" alt="Golden dog">
+            <h3>Golden Beauty</h3>
+        </div>
+
+    </main>
+
+    <!-- IMAGE PREVIEW / EDITOR -->
+    <div class="lightbox" id="lightbox">
+
+        <button id="closeBtn" class="close-btn" aria-label="Close preview">&times;</button>
+        <button id="prevBtn" class="nav-btn" aria-label="Previous image">&#10094;</button>
+
+        <div class="preview-image-area">
+            <img id="previewImage" src="" alt="Image preview">
+        </div>
+
+        <section class="editor-panel">
+
+            <div class="editor-heading">
+                <div>
+                    <h2>Image Studio</h2>
+                    <p>Adjust your image and create your look.</p>
+                </div>
+                <button id="resetBtn" class="reset-btn">↺ Reset</button>
+            </div>
+
+            <div class="effects-section">
+                <h3>✨ Creative Effects</h3>
+
+                <div class="preview-effect-buttons">
+                    <button class="preview-effect active" data-effect="none">Original</button>
+                    <button class="preview-effect" data-effect="vintage">Vintage</button>
+                    <button class="preview-effect" data-effect="grayscale">B&W</button>
+                    <button class="preview-effect" data-effect="sepia">Sepia</button>
+                    <button class="preview-effect" data-effect="dreamy">Dreamy</button>
+                    <button class="preview-effect" data-effect="neon">Neon</button>
+                </div>
+            </div>
+
+            <div class="adjustments-section">
+                <h3>🎛️ Image Adjustments</h3>
+
+                <div class="slider-grid">
+
+                    <div class="slider-control">
+                        <div class="slider-label">
+                            <label for="brightness">Brightness</label>
+                            <output id="brightnessValue">100%</output>
+                        </div>
+                        <input type="range" id="brightness" min="0" max="200" value="100">
+                    </div>
+
+                    <div class="slider-control">
+                        <div class="slider-label">
+                            <label for="contrast">Contrast</label>
+                            <output id="contrastValue">100%</output>
+                        </div>
+                        <input type="range" id="contrast" min="0" max="200" value="100">
+                    </div>
+
+                    <div class="slider-control">
+                        <div class="slider-label">
+                            <label for="saturation">Saturation</label>
+                            <output id="saturationValue">100%</output>
+                        </div>
+                        <input type="range" id="saturation" min="0" max="200" value="100">
+                    </div>
+
+                    <div class="slider-control">
+                        <div class="slider-label">
+                            <label for="intensity">Effect Intensity</label>
+                            <output id="intensityValue">100%</output>
+                        </div>
+                        <input type="range" id="intensity" min="0" max="100" value="100">
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <button id="nextBtn" class="nav-btn" aria-label="Next image">&#10095;</button>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
